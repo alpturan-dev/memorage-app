@@ -5,11 +5,17 @@ A full-stack language learning application that helps users create and practice 
 ## Features
 
 - **Word Collections**: Create collections of word pairs (native/target language)
+- **Preset Collections**: Ready-made word lists by language and level
+- **Sharing**: Share a collection via link; others can view it and copy it to their account
 - **AI-Powered Import**: Extract words from images using Google Gemini
-- **Practice Modes**: Flashcards and shuffle exercises
-- **Translation**: Integrated Google Translate API
+- **Excel Export**: Download a collection's words as an `.xlsx` file
+- **Practice Modes**: Flashcards, shuffle, reverse shuffle and word match exercises
+- **Dashboard**: Word, collection and language stats with activity tracking
+- **Translation**: Integrated Google Translate API with translation suggestions
 - **Text-to-Speech**: Pronunciation support via Google TTS
-- **Multi-language UI**: Internationalization with i18next
+- **Multi-language UI**: English and Turkish via i18next
+- **Dark Theme**: Light/dark mode toggle
+- **PWA**: Installable as a Progressive Web App
 - **Google Sign-In**: Sign in or register with a Google account
 
 ## Tech Stack
@@ -19,6 +25,7 @@ A full-stack language learning application that helps users create and practice 
 - Tailwind CSS
 - Shadcn UI (Radix)
 - i18next
+- vite-plugin-pwa
 
 ### Backend
 - Node.js + Express
@@ -109,19 +116,26 @@ npm start
 
 ```
 client/src/
-├── pages/           # Route-based page components
-│   ├── collection/  # Collection view + exercises, import
-│   └── exercises/   # Flashcards and Shuffle
-├── components/ui/   # Shadcn UI components
-├── context/         # AuthContext
-├── hooks/           # Custom hooks
-└── api/config.js    # Axios instance with JWT interceptors
+├── pages/                 # Route-based page components
+│   ├── dashboard/         # Visitor landing page and user dashboard
+│   ├── collections/       # Collection list, preset collections
+│   ├── collection/        # Collection view, import, share, export
+│   ├── shared-collection/ # Public view of a shared collection
+│   ├── exercises/         # Flashcards, Shuffle, Word Match
+│   ├── login/, signup/    # Authentication pages
+│   └── profile/           # User settings
+├── components/            # Layout, navbar, theme toggle, Google auth button
+│   └── ui/                # Shadcn UI components
+├── context/               # AuthContext, ThemeContext
+├── hooks/                 # Custom hooks
+└── api/config.js          # Axios instance with JWT interceptors
 
 server/
-├── controller/      # Business logic
-├── models/          # Mongoose schemas
-├── routes/          # Express routes
-└── middleware/      # Auth middleware
+├── controller/            # Business logic
+├── models/                # Mongoose schemas
+├── routes/                # Express routes
+├── middleware/            # Auth middleware
+└── utils/                 # JWT, Google OAuth client, TTS helpers
 ```
 
 ## License
