@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 // POST endpoint to translate text
 export const translateWord = async (req, res) => {
@@ -40,8 +40,6 @@ export const getTranslationSuggestions = async (req, res) => {
     }
 
     try {
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
-
         const prompt = `Translate the word "${text}" from ${sourceLang || 'English'} to ${targetLang}.
 Provide multiple translation options including:
 - Primary/most common translation
@@ -52,14 +50,20 @@ Return ONLY a JSON array of strings with 3-6 translation suggestions, ordered by
 Example: ["ev", "konut", "mesken", "yuva"]
 Do not include explanations, just the JSON array.`;
 
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        const responseText = response.text();
+        const response = await ai.models.generateContent({
+            model: "gemini-3.5-flash-lite",
+            contents: prompt,
+            config: {
+                responseMimeType: "application/json",
+                responseJsonSchema: {
+                    type: "array",
+                    items: { type: "string" }
+                }
+            }
+        });
 
-        // Parse JSON array from response
-        const jsonMatch = responseText.match(/\[.*\]/s);
-        if (jsonMatch) {
-            const suggestions = JSON.parse(jsonMatch[0]);
+        const suggestions = JSON.parse(response.text ?? '');
+        if (Array.isArray(suggestions)) {
             res.json({ suggestions });
         } else {
             res.status(500).json({ error: 'Invalid AI response format' });

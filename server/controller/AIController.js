@@ -1,7 +1,7 @@
 import * as fs from 'fs';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const wordPairSchema = {
     type: "array",
@@ -46,15 +46,6 @@ export const importWordsFromImages = async (req, res) => {
             return res.status(400).json({ error: 'Source and target languages are required' });
         }
 
-        const model = genAI.getGenerativeModel({
-            model: "gemini-2.5-flash",
-            generationConfig: {
-                responseMimeType: "application/json",
-                responseSchema: wordPairSchema,
-                temperature: 0.1,
-            }
-        });
-
         const imageParts = await Promise.all(req.files.map(async (file) => {
             const imageData = await fs.promises.readFile(file.path);
             return {
@@ -78,9 +69,16 @@ Rules:
 
 Return the word pairs as a JSON array.`;
 
-        const result = await model.generateContent([prompt, ...imageParts]);
-        const response = result.response;
-        const text = response.text();
+        const response = await ai.models.generateContent({
+            model: "gemini-3.8-flash",
+            contents: [{ role: "user", parts: [{ text: prompt }, ...imageParts] }],
+            config: {
+                responseMimeType: "application/json",
+                responseJsonSchema: wordPairSchema,
+                temperature: 0.1,
+            }
+        });
+        const text = response.text;
 
         console.log('Raw AI response:', text);
 
