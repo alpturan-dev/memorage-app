@@ -262,10 +262,10 @@ const WordMatch = () => {
         (side === "target" && wrongPair.targetPairId === pairId));
 
     if (isMatched) {
-      return "bg-green-50 dark:bg-green-950/40 border-green-500 text-green-800 dark:text-green-200 cursor-default";
+      return "bg-success/10 border-success text-success cursor-default";
     }
     if (isWrong) {
-      return "bg-red-50 dark:bg-red-950/40 border-red-400 text-red-800 dark:text-red-200 animate-shake";
+      return "bg-destructive/10 border-destructive text-destructive animate-shake";
     }
     if (isSelected) {
       return "bg-primary/10 border-primary text-foreground ring-2 ring-primary/30";

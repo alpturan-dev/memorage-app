@@ -217,6 +217,7 @@
     "dialogSubtitle": "{{exerciseName}} egzersizine başlamak için bir kelime koleksiyonu seçin.",
     "collection": "Koleksiyon",
     "start": "Başla",
+    "selectCollection": "Bir koleksiyon seç",
     "notEnoughWords": "Egzersiz yapmak için en az 4 kelime eklemen gerekli."
   },
   "reverseShuffleExercise": {

@@ -194,10 +194,10 @@ const Shuffle = ({ reverse = false }) => {
       return "bg-card border-2 border-border hover:border-primary/50 hover:shadow-md text-foreground";
     }
     if (option === getAnswerWord(currentWord)) {
-      return "bg-green-50 dark:bg-green-950/40 border-2 border-green-500 text-green-800 dark:text-green-200";
+      return "bg-success/10 border-2 border-success text-success";
     }
     if (option === selectedOption && isCorrect === false) {
-      return "bg-red-50 dark:bg-red-950/40 border-2 border-red-400 text-red-800 dark:text-red-200";
+      return "bg-destructive/10 border-2 border-destructive text-destructive";
     }
     return "bg-muted/50 border-2 border-transparent text-muted-foreground opacity-50";
   };
@@ -370,10 +370,10 @@ const Shuffle = ({ reverse = false }) => {
             >
               <span className="flex items-center justify-center gap-2">
                 {isCorrect !== null && option === getAnswerWord(currentWord) && (
-                  <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400 shrink-0" />
+                  <CheckCircle2 className="h-5 w-5 text-success shrink-0" />
                 )}
                 {isCorrect === false && option === selectedOption && (
-                  <XCircle className="h-5 w-5 text-red-500 dark:text-red-400 shrink-0" />
+                  <XCircle className="h-5 w-5 text-destructive shrink-0" />
                 )}
                 <span className="break-words text-center font-serif text-lg">{option}</span>
               </span>
@@ -384,7 +384,7 @@ const Shuffle = ({ reverse = false }) => {
         {/* Feedback area */}
         {isCorrect === true && (
           <div className="mt-5 text-center animate-fade-in-up">
-            <span className="inline-flex items-center gap-2 text-green-600 dark:text-green-400 font-semibold text-sm">
+            <span className="inline-flex items-center gap-2 text-success font-semibold text-sm">
               <CheckCircle2 className="h-4 w-4" />
               {tr("correct")}
             </span>
@@ -393,7 +393,7 @@ const Shuffle = ({ reverse = false }) => {
 
         {isCorrect === false && (
           <div className="mt-5 text-center animate-fade-in-up">
-            <p className="inline-flex items-center gap-2 text-red-600 dark:text-red-400 font-semibold text-sm mb-4">
+            <p className="inline-flex items-center gap-2 text-destructive font-semibold text-sm mb-4">
               <XCircle className="h-4 w-4" />
               {tr("incorrect")}{" "}
               <span className="font-bold font-serif">{getAnswerWord(currentWord)}</span>

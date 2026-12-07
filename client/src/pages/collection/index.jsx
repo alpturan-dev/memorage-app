@@ -411,8 +411,8 @@ const Collection = () => {
                 className={twJoin(
                   "absolute -bottom-6 left-0 flex items-center gap-1 text-xs font-medium animate-fade-in-out",
                   statusMessage.type === "deleted"
-                    ? "text-red-500"
-                    : "text-green-600 dark:text-green-400",
+                    ? "text-destructive"
+                    : "text-success",
                 )}
               >
                 <Check className="h-3 w-3" />
@@ -425,14 +425,15 @@ const Collection = () => {
 
             {/* Dropdown for translation suggestions */}
             {showDropdown && suggestedTranslations.length > 0 && (
-              <div className="absolute top-full left-0 w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 mt-1 rounded-md shadow-lg z-50 overflow-hidden">
-                <div className="px-3 py-2 bg-green-50 dark:bg-green-900/30 border-b border-green-100 dark:border-green-800 flex justify-between items-center">
-                  <span className="text-xs text-green-700 dark:text-green-300 font-semibold">
+              <div className="absolute top-full left-0 w-full bg-popover text-popover-foreground border border-border mt-1 rounded-xl shadow-lg z-50 overflow-hidden">
+                <div className="px-3 py-2 bg-success/10 border-b border-border flex justify-between items-center">
+                  <span className="text-xs text-success font-semibold">
                     {t("collectionPage.translationSuggestions")}
                   </span>
                   <button
                     onClick={() => setShowDropdown(false)}
-                    className="text-gray-500 hover:text-gray-700 dark:text-gray-400"
+                    className="text-muted-foreground hover:text-foreground"
+                    aria-label="Close"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -441,7 +442,7 @@ const Collection = () => {
                   {suggestedTranslations.map((suggestion, index) => (
                     <div
                       key={`${suggestion}-${index}`}
-                      className="px-3 py-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150 border-b border-gray-100 dark:border-gray-700 last:border-b-0"
+                      className="px-3 py-2 cursor-pointer hover:bg-muted transition-colors duration-150 border-b border-border last:border-b-0"
                       onClick={() => handleSuggestionClick(suggestion, index)}
                     >
                       {suggestion}
@@ -466,7 +467,7 @@ const Collection = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="p-0">
-                <DropdownMenuLabel className="pl-3 bg-primary text-white font-normal text-xs">
+                <DropdownMenuLabel className="pl-3 bg-primary text-primary-foreground font-normal text-xs">
                   {t("collectionPage.options")}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -522,7 +523,7 @@ const Collection = () => {
                     <Card
                       key={item._id}
                       className={twJoin(
-                        "p-3 rounded-xl transition-all border-gray-200 dark:border-gray-500",
+                        "p-3 rounded-xl transition-all border-border hover:border-primary/30",
                         deletingId === item._id && "animate-slide-out-right",
                       )}
                     >
@@ -614,9 +615,9 @@ const Collection = () => {
                               variant="link"
                               size="sm"
                               className={twJoin(
-                                "h-6 p-0 text-red-600 transition-all",
+                                "h-6 p-0 text-destructive transition-all",
                                 confirmingDeleteId === item._id
-                                  ? "w-auto px-2 bg-red-600 text-white rounded-md animate-pulse"
+                                  ? "w-auto px-2 bg-destructive text-destructive-foreground rounded-md animate-pulse"
                                   : "w-6",
                               )}
                               onClick={() => {
@@ -664,7 +665,7 @@ const Collection = () => {
                       {statusMessage && statusMessage.cardId === item._id && (
                         <div
                           key={Date.now()}
-                          className="flex items-center gap-1 text-xs font-medium text-green-600 dark:text-green-400 mt-1 animate-fade-in-out"
+                          className="flex items-center gap-1 text-xs font-medium text-success mt-1 animate-fade-in-out"
                         >
                           <Check className="h-3 w-3" />
                           {t("collectionPage.wordEdited")}

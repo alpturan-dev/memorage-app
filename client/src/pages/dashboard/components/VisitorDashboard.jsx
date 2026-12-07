@@ -4,8 +4,6 @@ import {
   Sparkles,
   Layers,
   Zap,
-  Globe2,
-  BookOpen,
   Brain,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";

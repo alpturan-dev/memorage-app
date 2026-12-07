@@ -1,36 +1,41 @@
+import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
+import { ArrowUp } from "lucide-react";
 import Navbar from "./navbar";
 import Footer from "./footer";
-import { scrollToTop } from "@/lib/utils";
+import { cn, scrollToTop } from "@/lib/utils";
 
 const Layout = () => {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 400);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="font-sans">
+    <div className="flex min-h-screen flex-col font-sans">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col min-h-screen">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <Outlet />
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-4 right-4 p-2 bg-primary/80 text-white rounded-full shadow-lg transition-all duration-300 ease-in-out hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 hover:scale-110"
-          aria-label="Scroll to top"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 10l7-7m0 0l7 7m-7-7v18"
-            />
-          </svg>
-        </button>
       </main>
       <Footer />
+      <button
+        onClick={scrollToTop}
+        className={cn(
+          "fixed bottom-4 right-4 z-30 rounded-full bg-primary p-2.5 text-primary-foreground shadow-lg transition-all duration-300",
+          "hover:scale-110 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          showScrollTop
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0",
+        )}
+        aria-label="Scroll to top"
+        tabIndex={showScrollTop ? 0 : -1}
+      >
+        <ArrowUp className="h-5 w-5" />
+      </button>
     </div>
   );
 };

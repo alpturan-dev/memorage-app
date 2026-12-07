@@ -16,7 +16,6 @@ import { useTranslation } from "react-i18next";
 import { scrollToTop } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Progress } from "@/components/ui/progress";
 import { apiRequest } from "@/api/config";
 
 const UserDashboard = () => {
@@ -69,8 +68,8 @@ const UserDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div>
+        <div className="py-8">
           <Skeleton className="h-8 w-48 mb-2" />
           <Skeleton className="h-12 w-72 mb-8" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -91,8 +90,8 @@ const UserDashboard = () => {
   const streakActive = stats?.streak?.current > 0;
 
   return (
-    <div className="min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 py-8">
+    <div>
+      <div className="py-8">
         {/* Header with greeting */}
         <div className="mb-8">
           <p className="text-muted-foreground text-sm font-medium mb-1">
@@ -154,26 +153,26 @@ const UserDashboard = () => {
           <div
             className={`rounded-2xl p-4 sm:p-5 border ${
               streakActive
-                ? "bg-gradient-to-br from-orange-500/20 to-orange-500/5 border-orange-500/20"
+                ? "bg-gradient-to-br from-streak/20 to-streak/5 border-streak/20"
                 : "bg-gradient-to-br from-muted/50 to-muted/30 border-muted/30"
             }`}
           >
             <div className="flex items-center gap-2 mb-3">
               <div
                 className={`p-2 rounded-lg ${
-                  streakActive ? "bg-orange-500/20" : "bg-muted"
+                  streakActive ? "bg-streak/20" : "bg-muted"
                 }`}
               >
                 <Flame
                   className={`h-4 w-4 ${
-                    streakActive ? "text-orange-500" : "text-muted-foreground"
+                    streakActive ? "text-streak" : "text-muted-foreground"
                   }`}
                 />
               </div>
             </div>
             <p
               className={`text-3xl sm:text-4xl font-bold ${
-                streakActive ? "text-orange-500" : "text-muted-foreground"
+                streakActive ? "text-streak" : "text-muted-foreground"
               }`}
             >
               {stats?.streak?.current || 0}
@@ -203,35 +202,37 @@ const UserDashboard = () => {
                     </div>
 
                     <div className="flex items-start justify-between gap-4">
-                      <div
-                        className="flex-1 cursor-pointer select-none"
+                      <button
+                        type="button"
+                        className="flex-1 text-left cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         onClick={() => setShowTranslation(!showTranslation)}
+                        aria-expanded={showTranslation}
                       >
-                        <p className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
+                        <span className="block text-2xl sm:text-3xl font-bold text-foreground mb-2">
                           {stats.wordOfTheDay.nativeWord}
-                        </p>
+                        </span>
 
-                        <div className="h-8 flex items-center">
+                        <span className="h-8 flex items-center">
                           {showTranslation ? (
-                            <p className="text-lg text-muted-foreground animate-in fade-in duration-200">
+                            <span className="block text-lg text-muted-foreground animate-in fade-in duration-200">
                               {stats.wordOfTheDay.targetWord}
-                            </p>
+                            </span>
                           ) : (
-                            <p className="text-sm text-muted-foreground/70 italic">
+                            <span className="block text-sm text-muted-foreground/70 italic">
                               {t("dashboardPage.tapToReveal")}
-                            </p>
+                            </span>
                           )}
-                        </div>
+                        </span>
 
-                        <div className="flex items-center gap-2 mt-4">
+                        <span className="flex items-center gap-2 mt-4">
                           <span className="text-lg">
                             {stats.wordOfTheDay.targetLanguage?.flag || "🌐"}
                           </span>
                           <span className="text-xs text-muted-foreground">
                             {stats.wordOfTheDay.collectionName}
                           </span>
-                        </div>
-                      </div>
+                        </span>
+                      </button>
 
                       <Button
                         variant="secondary"
@@ -243,6 +244,7 @@ const UserDashboard = () => {
                           )
                         }
                         disabled={isPlaying}
+                        aria-label="Play pronunciation"
                         className="h-12 w-12 rounded-xl shrink-0"
                       >
                         <Volume2
@@ -383,9 +385,9 @@ const UserDashboard = () => {
 
               {/* Motivation card */}
               {streakActive && stats.streak.current >= 3 && (
-                <div className="rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-500/5 border border-orange-500/20 p-5">
+                <div className="rounded-2xl bg-gradient-to-br from-streak/10 to-streak/5 border border-streak/20 p-5">
                   <div className="flex items-center gap-3 mb-2">
-                    <Flame className="h-5 w-5 text-orange-500" />
+                    <Flame className="h-5 w-5 text-streak" />
                     <span className="text-sm font-semibold text-foreground">
                       {t("dashboardPage.onFire")}
                     </span>

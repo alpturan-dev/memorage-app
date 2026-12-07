@@ -16,11 +16,29 @@ import Logo from "@/components/logo";
 import toast from "react-hot-toast";
 import { twJoin } from "tailwind-merge";
 import ThemeToggle from "./theme-toggle";
+import ComingSoonBadge from "./coming-soon-badge";
+import { useAuth } from "@/context/AuthContext";
+
+function BetaBadge({ className }) {
+  return (
+    <span
+      className={twJoin(
+        "inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2 py-1",
+        "text-[10px] font-semibold uppercase leading-none tracking-wider text-primary",
+        className,
+      )}
+    >
+      <Sparkles className="h-3 w-3" aria-hidden="true" />
+      Beta
+    </span>
+  );
+}
 
 function Navbar() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const { setToken } = useAuth();
   const navItems = [
     { to: "/", name: t("navbar.home") },
     { to: "/collections", name: t("navbar.collections") },
@@ -28,6 +46,14 @@ function Navbar() {
   ];
   const username = JSON.parse(localStorage.getItem("user"))?.username;
   const initial = username ? username.charAt(0).toUpperCase() : "";
+
+  const handleLogout = () => {
+    localStorage.clear();
+    setToken(null);
+    setIsOpen(false);
+    navigate("/login");
+    toast.success(t("loginPage.loggedOut"));
+  };
 
   const desktopLinkClass = ({ isActive }) =>
     twJoin(
@@ -73,20 +99,15 @@ function Navbar() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <NavLink to="/profile">
-            <DropdownMenuItem className="cursor-pointer">
+          <DropdownMenuItem asChild className="cursor-pointer">
+            <NavLink to="/profile">
               <User className="mr-2 h-4 w-4" />
               <span>{t("navbar.profile")}</span>
-            </DropdownMenuItem>
-          </NavLink>
+            </NavLink>
+          </DropdownMenuItem>
           <DropdownMenuItem
             className="cursor-pointer text-destructive focus:text-destructive"
-            onClick={() => {
-              localStorage.clear();
-              navigate("/login");
-              toast.success(t("loginPage.loggedOut"));
-              setIsOpen(false);
-            }}
+            onSelect={handleLogout}
           >
             <LogOut className="mr-2 h-4 w-4" />
             <span>{t("navbar.logout")}</span>
@@ -108,10 +129,7 @@ function Navbar() {
                 alt="logo"
               />
             </div>
-            <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold tracking-wide uppercase bg-gradient-to-r from-primary/15 to-accent/40 text-primary border border-primary/20">
-              <Sparkles className="h-2.5 w-2.5" />
-              Beta
-            </span>
+            <BetaBadge className="hidden sm:inline-flex" />
           </NavLink>
 
           {/* Desktop nav */}
@@ -127,14 +145,12 @@ function Navbar() {
               </NavLink>
             ))}
             <div
-              className="relative flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/50 cursor-not-allowed select-none"
+              className="relative hidden xl:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground cursor-not-allowed select-none"
               aria-disabled="true"
             >
               <Swords className="h-4 w-4" />
               <span>{t("comingSoon.wordBattle")}</span>
-              <span className="ml-1 text-[0.6rem] font-bold bg-gradient-to-r from-[#016DCC] to-purple-600 bg-clip-text text-transparent uppercase tracking-wider">
-                {t("comingSoon.comingSoon")}
-              </span>
+              <ComingSoonBadge />
             </div>
           </nav>
 
@@ -180,9 +196,7 @@ function Navbar() {
                   <div className="px-6 pt-6 pb-4 border-b border-border/60">
                     <div className="flex items-center gap-2">
                       <Logo className="w-10 h-10" alt="logo" />
-                      <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-primary/10 text-primary border border-primary/20">
-                        Beta
-                      </span>
+                      <BetaBadge className="inline-flex" />
                     </div>
                   </div>
 
@@ -206,9 +220,7 @@ function Navbar() {
                         <Swords className="h-4 w-4 text-primary" />
                         {t("comingSoon.wordBattle")}
                       </span>
-                      <span className="text-[0.65rem] font-bold bg-gradient-to-r from-[#016DCC] to-purple-600 bg-clip-text text-transparent uppercase tracking-wider">
-                        {t("comingSoon.comingSoon")}
-                      </span>
+                      <ComingSoonBadge />
                     </div>
                   </nav>
 
@@ -242,12 +254,7 @@ function Navbar() {
                         </NavLink>
                         <button
                           className="w-full flex items-center px-3 py-2.5 rounded-lg text-base font-medium text-destructive hover:bg-destructive/10 transition-colors"
-                          onClick={() => {
-                            localStorage.clear();
-                            navigate("/login");
-                            toast.success(t("loginPage.loggedOut"));
-                            setIsOpen(false);
-                          }}
+                          onClick={handleLogout}
                         >
                           <LogOut className="mr-2 h-4 w-4" />
                           {t("navbar.logout")}

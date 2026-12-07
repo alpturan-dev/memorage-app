@@ -67,10 +67,10 @@ const Profile = () => {
     const labels = ["", "Weak", "Fair", "Good", "Strong"];
     const colors = [
       "",
-      "bg-red-500",
-      "bg-orange-500",
-      "bg-yellow-500",
-      "bg-green-500",
+      "bg-destructive",
+      "bg-streak",
+      "bg-warning",
+      "bg-success",
     ];
     return { score, label: labels[score], color: colors[score] };
   }, [newPassword.new]);

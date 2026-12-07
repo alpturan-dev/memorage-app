@@ -7,17 +7,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 // import { exercises } from "@/constants/constants";
 import { useNavigate } from "react-router-dom";
-import { ArrowUpRight, PlayIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { twJoin } from "tailwind-merge";
 import { useExercises } from "@/hooks/useExercises";
@@ -73,7 +66,7 @@ const ExerciseDialog = ({
       }}
     >
       <DialogTrigger asChild>
-        <Button size="sm" className="text-xs w-full md:w-auto flex gap-1">
+        <Button size="sm" className="text-xs w-full xl:w-auto rounded-lg">
           {t("collectionPage.exerciseDialogButton")}
           <ArrowUpRight size="1rem" />
         </Button>
@@ -82,41 +75,45 @@ const ExerciseDialog = ({
         <DialogHeader>
           <DialogTitle>{t("collectionPage.exerciseDialogTitle")}</DialogTitle>
         </DialogHeader>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
-          {exercises.map((exercise, index) => (
-            <Card
-              key={index}
-              onClick={() => setSelectedExercise(exercise)}
-              className={twJoin(
-                selectedExercise === exercise &&
-                  "shadow-md transition-shadow duration-300 bg-primary/90 text-white",
-                "h-24 px-4 py-2 flex items-center cursor-pointer"
-              )}
-            >
-              <CardContent className="flex items-center justify-center p-0">
-                <div className="text-primary hover:text-primary-foreground">
-                  <PlayIcon
-                    className={twJoin(
-                      selectedExercise === exercise && "text-white",
-                      "w-8 h-8"
-                    )}
-                  />
-                  <span className="sr-only">Start {exercise.name}</span>
-                </div>
-              </CardContent>
-              <CardHeader className="p-2 flex ">
-                <CardTitle className="text-sm">{exercise.name}</CardTitle>
-                <CardDescription
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {exercises.map((exercise) => {
+            const Icon = exercise.icon;
+            const selected = selectedExercise?.path === exercise.path;
+            return (
+              <button
+                type="button"
+                key={exercise.path}
+                onClick={() => setSelectedExercise(exercise)}
+                aria-pressed={selected}
+                className={twJoin(
+                  "flex items-start gap-3 rounded-xl border p-3 text-left transition-all",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  selected
+                    ? "border-primary bg-primary/10 shadow-sm"
+                    : "border-border bg-card hover:border-primary/30",
+                )}
+              >
+                <span
                   className={twJoin(
-                    selectedExercise === exercise && "text-white",
-                    "text-xs"
+                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
+                    selected
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-primary/10 text-primary",
                   )}
                 >
-                  {exercise.description}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
+                  {Icon && <Icon className="h-4 w-4" />}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-foreground">
+                    {exercise.name}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">
+                    {exercise.description}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
         <DialogFooter>
           <Button

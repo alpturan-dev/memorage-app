@@ -217,6 +217,7 @@
     "dialogSubtitle": "Choose a word collection to start the {{exerciseName}} exercise.",
     "collection": "Collection",
     "start": "Start",
+    "selectCollection": "Select a collection",
     "notEnoughWords": "You need to add at least 4 words to start this exercise."
   },
   "reverseShuffleExercise": {

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
 
 @tailwind base;
@@ -71,8 +71,13 @@
     --accent-foreground: 0 62.82% 30.59%;
     --destructive: 0 70% 35.29%;
     --destructive-foreground: 0 0% 100%;
-    --border: 30 25% 94%;
+    --border: 30 20% 88%;
     --input: 37.71 50% 88%;
+    --success: 142 64% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 40%;
+    --warning-foreground: 0 0% 100%;
+    --streak: 25 95% 50%;
     --ring: 0 55.78% 39.02%;
     --chart-1: 0 73.71% 41.76%;
     --chart-2: 0 55.78% 39.02%;
@@ -85,7 +90,7 @@
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 48 96.49% 88.82%;
     --sidebar-accent-foreground: 0 62.82% 30.59%;
-    --sidebar-border: 30 25% 94%;
+    --sidebar-border: 30 20% 88%;
     --sidebar-ring: 0 55.78% 39.02%;
     --font-sans: Poppins, sans-serif;
     --font-serif: Newsreader, serif;
@@ -128,8 +133,13 @@
     --accent-foreground: 0 40% 75%;
     --destructive: 0 50% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 20 8% 14%;
+    --border: 20 7% 22%;
     --input: 20 6% 22%;
+    --success: 142 50% 50%;
+    --success-foreground: 0 0% 10%;
+    --warning: 38 85% 55%;
+    --warning-foreground: 0 0% 10%;
+    --streak: 25 95% 58%;
     --ring: 0 50% 48%;
     --chart-1: 0 55% 55%;
     --chart-2: 25 50% 55%;
@@ -142,7 +152,7 @@
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 18% 22%;
     --sidebar-accent-foreground: 0 40% 75%;
-    --sidebar-border: 20 8% 14%;
+    --sidebar-border: 20 7% 22%;
     --sidebar-ring: 0 50% 48%;
     --font-sans: Poppins, sans-serif;
     --font-serif: Newsreader, serif;

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Card,
   CardHeader,
   CardTitle,
   CardDescription,
@@ -16,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import ExerciseDialog from "@/pages/collection/components/exercise-dialog";
 import { apiRequest } from "@/api/config";
 import { scrollToTop } from "@/lib/utils";
+import ComingSoonBadge from "@/components/coming-soon-badge";
 
 const PresetCollections = ({ view }) => {
   const { t } = useTranslation();
@@ -25,38 +25,26 @@ const PresetCollections = ({ view }) => {
     {
       level: "A1",
       label: t("collectionsPage.beginner"),
-      value: 15,
-      color: "bg-green-400",
     },
     {
       level: "A2",
       label: t("collectionsPage.elementary"),
-      value: 30,
-      color: "bg-green-500",
     },
     {
       level: "B1",
       label: t("collectionsPage.intermediate"),
-      value: 45,
-      color: "bg-yellow-400",
     },
     {
       level: "B2",
       label: t("collectionsPage.upperIntermediate"),
-      value: 60,
-      color: "bg-yellow-500",
     },
     {
       level: "C1",
       label: t("collectionsPage.advanced"),
-      value: 75,
-      color: "bg-red-400",
     },
     {
       level: "C2",
       label: t("collectionsPage.proficiency"),
-      value: 100,
-      color: "bg-red-500",
     },
   ];
   const [visibleLanguages, setVisibleLanguages] = useState(
@@ -136,9 +124,7 @@ const PresetCollections = ({ view }) => {
                 >
                   {lang}
                   {lang !== "English" && (
-                    <div className="relative -top-2 -right-2 text-[8px] font-bold bg-gradient-to-r from-[#016DCC] to-purple-600 bg-clip-text text-transparent rounded-sm px-0.5">
-                      {t("comingSoon.comingSoon")}
-                    </div>
+                    <ComingSoonBadge className="ml-1.5 hidden xl:inline-flex" />
                   )}
                 </TabsTrigger>
               ))}
@@ -156,65 +142,73 @@ const PresetCollections = ({ view }) => {
           </div>
           {languages.map((lang) => (
             <TabsContent key={lang} value={lang}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                {levels.map((level) => (
-                  <Card key={level.level}>
-                    <CardHeader>
-                      <CardTitle className="text-xl">
-                        {lang} - <span>{level.level}</span>
-                      </CardTitle>
-                      <CardDescription className="text-xs">
-                        {level.level} {t("collectionsPage.level")} {lang}{" "}
-                        {t("collectionsPage.vocabulary")}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex flex-col xl:flex-row gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          let tempLang = constLangs.find(
-                            (item) => item.name === lang,
-                          );
-                          navigate(
-                            `/preset-collection/${tempLang.code}/${level.level}`,
-                          );
-                          scrollToTop();
-                        }}
-                      >
-                        <Grip className="w-5 h-5 mr-2" />
-                        <span className="text-xs">
-                          {t("collectionsPage.viewCollection")}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                {levels.map((level, levelIndex) => {
+                  const tempLang = constLangs.find((item) => item.name === lang);
+                  const preset = presetCollections.find(
+                    (col) =>
+                      col.languageCode === tempLang?.code &&
+                      col.level === level.level,
+                  );
+                  return (
+                    <div
+                      key={level.level}
+                      className="group rounded-2xl border border-border bg-card p-5 transition-all hover:border-primary/30 hover:shadow-sm"
+                    >
+                      <div className="flex items-start gap-4">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg font-bold text-primary">
+                          {level.level}
                         </span>
-                      </Button>
-                      <ExerciseDialog
-                        selectedCollectionId={
-                          presetCollections.find((col) => {
-                            let tempLang = constLangs.find(
-                              (item) => item.name === lang,
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-lg font-semibold text-foreground">
+                            {level.label}
+                          </h3>
+                          <p className="text-xs text-muted-foreground">
+                            {level.level} {t("collectionsPage.level")} {lang}{" "}
+                            {t("collectionsPage.vocabulary")}
+                          </p>
+                          <div
+                            className="mt-2 flex gap-1"
+                            aria-label={`${levelIndex + 1} / ${levels.length}`}
+                          >
+                            {levels.map((_, i) => (
+                              <span
+                                key={i}
+                                className={twJoin(
+                                  "h-1.5 flex-1 rounded-full",
+                                  i <= levelIndex ? "bg-primary" : "bg-muted",
+                                )}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-5 flex flex-col gap-2 xl:flex-row">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="rounded-lg"
+                          onClick={() => {
+                            navigate(
+                              `/preset-collection/${tempLang.code}/${level.level}`,
                             );
-                            return (
-                              col.languageCode === tempLang.code &&
-                              col.level === level.level
-                            );
-                          })?._id
-                        }
-                        preset={true}
-                        languageCode={
-                          presetCollections.find((col) => {
-                            let tempLang = constLangs.find(
-                              (item) => item.name === lang,
-                            );
-                            return (
-                              col.languageCode === tempLang.code &&
-                              col.level === level.level
-                            );
-                          })?.languageCode
-                        }
-                      />
-                    </CardContent>
-                  </Card>
-                ))}
+                            scrollToTop();
+                          }}
+                        >
+                          <Grip className="h-4 w-4" />
+                          <span className="text-xs">
+                            {t("collectionsPage.viewCollection")}
+                          </span>
+                        </Button>
+                        <ExerciseDialog
+                          selectedCollectionId={preset?._id}
+                          preset={true}
+                          languageCode={preset?.languageCode}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </TabsContent>
           ))}
