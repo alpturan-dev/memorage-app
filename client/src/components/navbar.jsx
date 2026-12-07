@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
-import logo from "../../public/logo1.png";
+import Logo from "@/components/logo";
 import toast from "react-hot-toast";
 import { twJoin } from "tailwind-merge";
 import ThemeToggle from "./theme-toggle";
@@ -103,8 +103,7 @@ function Navbar() {
           {/* Logo */}
           <NavLink to="/" className="flex items-center gap-2 shrink-0 group">
             <div className="relative">
-              <img
-                src={logo}
+              <Logo
                 className="w-11 h-11 transition-transform group-hover:scale-105"
                 alt="logo"
               />
@@ -180,7 +179,7 @@ function Navbar() {
                 >
                   <div className="px-6 pt-6 pb-4 border-b border-border/60">
                     <div className="flex items-center gap-2">
-                      <img src={logo} className="w-10 h-10" alt="logo" />
+                      <Logo className="w-10 h-10" alt="logo" />
                       <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-primary/10 text-primary border border-primary/20">
                         Beta
                       </span>

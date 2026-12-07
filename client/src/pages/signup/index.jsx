@@ -7,7 +7,7 @@ import { apiRequest } from "@/api/config";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { User, Mail, Lock, ArrowRight } from "lucide-react";
-import logo from "../../../public/logo1.png";
+import Logo from "@/components/logo";
 import GoogleAuthButton from "@/components/google-auth-button";
 
 const SignUp = () => {
@@ -47,7 +47,7 @@ const SignUp = () => {
         {/* Card */}
         <div className="bg-card rounded-2xl border border-border p-6 sm:p-8 shadow-sm">
           <div className="flex justify-center mb-4">
-            <img src={logo} className="w-20 h-auto" alt="Memorage" />
+            <Logo className="w-20 h-auto" alt="Memorage" />
           </div>
           <div className="text-center mb-6">
             <h1 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground">
