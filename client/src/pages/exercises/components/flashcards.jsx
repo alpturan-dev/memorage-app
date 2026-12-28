@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { shuffleArray, shuffleNewestFirst } from "@/lib/utils";
 import {
   ArrowLeft,
   ChevronLeft,
@@ -36,7 +37,7 @@ const Flashcards = () => {
     return null;
   }
 
-  const { selectedCollectionId, languageCode } = state;
+  const { selectedCollectionId, preset, languageCode } = state;
   const [words, setWords] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -51,28 +52,30 @@ const Flashcards = () => {
   const progressPercent =
     totalCards > 0 ? (reviewedCount / totalCards) * 100 : 0;
 
-  const shuffleArray = (array) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
+  // Preset collections are not user-added, so they stay fully random.
+  const orderWords = (wordsArray) =>
+    preset ? shuffleArray(wordsArray) : shuffleNewestFirst(wordsArray);
 
   const getAllWordsByCollection = async () => {
     try {
-      const response = await apiRequest.get(
-        `/api/words/wordCollection/${selectedCollectionId}`,
-        { params: { limit: 10000 } },
-      );
+      let response = {};
+      if (preset) {
+        response = await apiRequest.get(
+          `/api/preset-collections/byId/${selectedCollectionId}`,
+        );
+      } else {
+        response = await apiRequest.get(
+          `/api/words/wordCollection/${selectedCollectionId}`,
+          { params: { limit: 10000 } },
+        );
+      }
       if (response.status === 200) {
         if (response.data.words.length === 0) {
           toast.error(t("exercisesPage.notEnoughWords"));
           navigate(-1);
           return;
         }
-        setWords(response.data.words);
+        setWords(orderWords(response.data.words));
       }
     } catch (error) {
       console.error(error);
@@ -134,6 +137,7 @@ const Flashcards = () => {
   };
 
   const resetDeck = () => {
+    setWords((prev) => orderWords(prev));
     setIsFlipped(false);
     setCurrentIndex(0);
     setReviewed(new Set([0]));

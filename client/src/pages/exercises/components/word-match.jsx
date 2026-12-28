@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { shuffleArray, shuffleNewestFirst } from "@/lib/utils";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -35,15 +36,6 @@ const PAIR_COLORS = [
   "#db2777",
   "#65a30d",
 ];
-
-const shuffleArray = (array) => {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-};
 
 const WordMatch = () => {
   const { t } = useTranslation();
@@ -82,6 +74,10 @@ const WordMatch = () => {
   const progressPercent =
     totalWords > 0 ? (completedCount / totalWords) * 100 : 0;
 
+  // Preset collections are not user-added, so they stay fully random.
+  const orderWords = (wordsArray) =>
+    preset ? shuffleArray(wordsArray) : shuffleNewestFirst(wordsArray);
+
   const getAllWordsByCollection = async () => {
     try {
       let response = {};
@@ -101,7 +97,7 @@ const WordMatch = () => {
           navigate(-1);
           return;
         }
-        const shuffled = shuffleArray(response.data.words);
+        const shuffled = orderWords(response.data.words);
         setAllWords(shuffled);
         loadBatch(shuffled, 0);
       }
@@ -235,7 +231,7 @@ const WordMatch = () => {
   }, [matches]);
 
   const resetGame = () => {
-    const shuffled = shuffleArray(allWords);
+    const shuffled = orderWords(allWords);
     setAllWords(shuffled);
     setScore(0);
     setAttempts(0);

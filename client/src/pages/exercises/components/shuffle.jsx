@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { shuffleArray, shuffleNewestFirst } from "@/lib/utils";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -77,8 +78,9 @@ const Shuffle = ({ reverse = false }) => {
           navigate(-1);
           return;
         }
-        setWords(response.data.words);
-        nextWord(response.data.words);
+        const ordered = orderWords(response.data.words);
+        setWords(ordered);
+        nextWord(ordered);
       }
     } catch (error) {
       console.error(error);
@@ -89,14 +91,9 @@ const Shuffle = ({ reverse = false }) => {
     getAllWordsByCollection();
   }, []);
 
-  const shuffleArray = (array) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
+  // Preset collections are not user-added, so they stay fully random.
+  const orderWords = (wordsArray) =>
+    preset ? shuffleArray(wordsArray) : shuffleNewestFirst(wordsArray);
 
   const nextWord = (wordsArray, usedWordsOverride) => {
     const used = usedWordsOverride ?? usedWords;
@@ -109,8 +106,7 @@ const Shuffle = ({ reverse = false }) => {
       return;
     }
 
-    const shuffledWords = shuffleArray(remainingWords);
-    const newCurrentWord = shuffledWords[0];
+    const newCurrentWord = remainingWords[0];
     setCurrentWord(newCurrentWord);
     setUsedWords((prev) => [...prev, getAnswerWord(newCurrentWord)]);
 
@@ -150,9 +146,11 @@ const Shuffle = ({ reverse = false }) => {
 
   const handleNext = () => {
     const emptyUsed = [];
+    const ordered = orderWords(words);
+    setWords(ordered);
     setScore(0);
     setUsedWords(emptyUsed);
-    nextWord(words, emptyUsed);
+    nextWord(ordered, emptyUsed);
   };
 
   const resetGame = () => {
@@ -162,7 +160,9 @@ const Shuffle = ({ reverse = false }) => {
     setIsCorrect(null);
     setSelectedOption(null);
     setIsCompleted(false);
-    nextWord(words, emptyUsed);
+    const ordered = orderWords(words);
+    setWords(ordered);
+    nextWord(ordered, emptyUsed);
   };
 
   const handleBackClick = () => {
